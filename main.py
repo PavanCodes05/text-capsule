@@ -22,18 +22,32 @@ if args.algo: algo = args.algo
 
 # Vigenere Cipher -> key, encrypt, decrypt
 def key_gen():
-    pass
+    return "AYUSH"
 
 def generate_vigenere_table():
+    table = []
+    
+    for outer in range(65, 91):
+        temp = []
+        for inner_one in range(outer, 91):
+            temp.append(inner_one)
+        for inner_two in range(outer):
+            temp.append(inner_two)
+
+        table.append(temp)
+    
+    return table
+
+def decrypt(encrypted_text, key, table):
     pass
 
-def encrypt(plaintext, key):
-    pass
+# Variables
+key = key_gen()
+table = generate_vigenere_table()
 
-def decrypt(encrypted_text, key):
-    pass
 
 # Output
 print(plaintext)
 if algo:
     print(algo)
+print(chr(table[ord("A") - ord("A")][ord("B") - ord("A")]))
