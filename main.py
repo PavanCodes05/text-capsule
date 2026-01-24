@@ -7,7 +7,7 @@ parser = argparse.ArgumentParser(
     description="This program helps to encrypt and decrypt text messages"
 )
 
-# Arguments
+# Arguments - plaintext, key if needed, algorithm choice, encryption or decryption, if encryption key not needed if decryption key is necessary
 parser.add_argument("plaintext")
 parser.add_argument("-algo", help="Choose Vigenere or AES", default="Vigenere", choices=["Vigenere", "AES"])
 # Parse Arguments
@@ -43,7 +43,7 @@ def generate_vigenere_table():
         temp = []
         for inner_one in range(outer, 91):
             temp.append(inner_one)
-        for inner_two in range(outer):
+        for inner_two in range(65, outer):
             temp.append(inner_two)
 
         table.append(temp)
@@ -51,7 +51,16 @@ def generate_vigenere_table():
     return table
 
 def encrypt(plain_text, key, table):
-    pass
+    encrypted_message = ""
+
+    for i in range(len(plain_text)):
+        row_idx = ord(plain_text[i]) - ord("A")
+        col_idx = ord(key[i]) - ord("A")
+
+        encrypted_message += chr(table[row_idx][col_idx])
+    
+    
+    return encrypted_message
 
 
 def decrypt(encrypted_text, key, table):
@@ -61,13 +70,11 @@ def decrypt(encrypted_text, key, table):
 plain_text = plaintext
 
 key = key_gen()
-key_expanded = key_expansion()
+key_expanded = key_expansion(plain_text, key)
 
 table = generate_vigenere_table()
 
-key_expanded = encrypt(plain_text, key, table)
+encrypted_message = encrypt(plain_text, key_expanded, table)
 # Output
-if algo:
-    print(algo)
-# print(chr(table[ord("A") - ord("A")][ord("B") - ord("A")]))
-print(key_expanded)
+
+print(encrypted_message)
