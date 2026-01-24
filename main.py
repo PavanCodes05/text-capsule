@@ -20,10 +20,20 @@ if args.algo: algo = args.algo
 
 # Choice of algos 1. Vigenère Cipher 2. AES
 
+# Vigenere Cipher -> key, encrypt, decrypt
+def key_gen():
+    pass
 
+def generate_vigenere_table():
+    pass
+
+def encrypt(plaintext, key):
+    pass
+
+def decrypt(encrypted_text, key):
+    pass
 
 # Output
 print(plaintext)
 if algo:
     print(algo)
-# print(algo)
