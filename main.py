@@ -14,7 +14,7 @@ parser.add_argument("-algo", help="Choose Vigenere or AES", default="Vigenere", 
 args = parser.parse_args()
 
 plaintext = args.plaintext
-# algo = args.algorithm
+if args.algo: algo = args.algo
 
 # TODO: Cryptography
 
@@ -24,6 +24,6 @@ plaintext = args.plaintext
 
 # Output
 print(plaintext)
-if args.algo:
-    print(args.algo)
+if algo:
+    print(algo)
 # print(algo)
