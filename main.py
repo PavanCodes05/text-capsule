@@ -38,16 +38,30 @@ def generate_vigenere_table():
     
     return table
 
+def encrypt(plain_text, key, table):
+    # Expand the key length to match the plaintext length
+    idx = 0
+    while len(key) < len(plain_text):
+        key += key[idx]
+        idx += 1
+
+        if idx == len(key) - 1:
+            idx = 0
+    
+    return key
+
+
 def decrypt(encrypted_text, key, table):
     pass
 
 # Variables
+plain_text = plaintext
 key = key_gen()
 table = generate_vigenere_table()
 
-
+key_expanded = encrypt(plain_text, key, table)
 # Output
-print(plaintext)
 if algo:
     print(algo)
-print(chr(table[ord("A") - ord("A")][ord("B") - ord("A")]))
+# print(chr(table[ord("A") - ord("A")][ord("B") - ord("A")]))
+print(key_expanded)
